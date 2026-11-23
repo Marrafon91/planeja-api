@@ -5,8 +5,8 @@ export class ResumoFinanceiro {
 }
 
 export class DespesaCategoriaResumo {
-  categotia!: string;
-  valor!: string;
+  categoria!: string;
+  valor!: number;
 }
 
 export class Dashboard {

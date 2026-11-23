@@ -12,7 +12,7 @@
           class="text-xl font-bold"
           [ngClass]="dashboard.resumo.saldo >= 0 ? 'text-(--turquesa-escuro)' : 'text-[#e74c3c]'"
         >
-          {{ dashboard.resumo.saldo }}
+          {{ dashboard.resumo.saldo | number: '1.2-2' }}
         </strong>
         <small class="text-[#777]">{{ dashboard.mes }}</small>
       </div>
@@ -23,7 +23,7 @@
       >
         <span class="text-[13px] font-semibold text-[#777] uppercase">Receitas</span>
         <strong class="text-xl font-bold text-(--turquesa-escuro)">
-          {{ dashboard.resumo.receitas }}
+          {{ dashboard.resumo.receitas | number: '1.2-2' }}
         </strong>
         <small class="text-[#777]">Mês atual</small>
       </div>
@@ -34,7 +34,7 @@
       >
         <span class="text-[13px] font-semibold text-[#777] uppercase">Despesa</span>
         <strong class="text-xl font-bold text-[#e74c3c]">
-          {{ dashboard.resumo.despesas }}
+          {{ dashboard.resumo.despesas | number: '1.2-2' }}
         </strong>
         <small class="text-[#777]">Mês atual</small>
       </div>
@@ -53,7 +53,7 @@
           <div class="flex flex-col gap-2">
             <div class="flex justify-between gap-3 text-[14px]">
               <span>Receitas</span>
-              <strong> {{ dashboard.resumo.receitas }} </strong>
+              <strong> {{ dashboard.resumo.receitas | number: '1.2-2' }} </strong>
             </div>
 
             <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
@@ -72,7 +72,7 @@
           <div class="flex flex-col gap-2">
             <div class="flex justify-between gap-3 text-[14px]">
               <span>Despesas </span>
-              <strong> {{ dashboard.resumo.despesas }} </strong>
+              <strong> {{ dashboard.resumo.despesas | number: '1.2-2' }} </strong>
             </div>
 
             <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
@@ -88,6 +88,38 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="min-h-85 rounded-lg bg-white p-5.5 shadow-[0_6px_18px_rgba(0,0,0,0.05)]">
+        <div class="mb-7 flex items-start justify-between gap-3">
+          <h2 class="text-xl font-semibold text-(--turquesa)">Gastos por Categoria</h2>
+          <span>Despesas</span>
+        </div>
+
+        @if (dashboard.despesasPorCategoria.length) {
+          <div class="flex flex-col gap-5.5">
+            @for (despesa of dashboard.despesasPorCategoria; track despesa.categoria) {
+              <div class="flex flex-col gap-2">
+                <div class="flex justify-between gap-3 text-[14px]">
+                  <span>{{ despesa.categoria }}</span>
+                  <strong>{{ despesa.valor | number: '1.2-2' }}</strong>
+                </div>
+
+                <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
+                  <div
+                    class="h-full min-w-0.5 rounded-[inherit] bg-(--amarelo)"
+                    [style.width.%]="
+                      percentual(
+                        despesa.valor,
+                        maiorDespesaCategoria(dashboard.despesasPorCategoria)
+                      )
+                    "
+                  ></div>
+                </div>
+              </div>
+            }
+          </div>
+        }
       </div>
     </section>
   }
