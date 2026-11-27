@@ -12,9 +12,9 @@
           class="text-xl font-bold"
           [ngClass]="dashboard.resumo.saldo >= 0 ? 'text-(--turquesa-escuro)' : 'text-[#e74c3c]'"
         >
-          {{ dashboard.resumo.saldo | number: '1.2-2' }}
+          {{ formatarMoeda(dashboard.resumo.saldo) }}
         </strong>
-        <small class="text-[#777]">{{ dashboard.mes }}</small>
+        <small class="text-[#777]">{{ formatarMes(dashboard.mes) }}</small>
       </div>
 
       <!-- Receitas -->
@@ -23,7 +23,7 @@
       >
         <span class="text-[13px] font-semibold text-[#777] uppercase">Receitas</span>
         <strong class="text-xl font-bold text-(--turquesa-escuro)">
-          {{ dashboard.resumo.receitas | number: '1.2-2' }}
+          {{ formatarMoeda(dashboard.resumo.receitas) }}
         </strong>
         <small class="text-[#777]">Mês atual</small>
       </div>
@@ -34,7 +34,7 @@
       >
         <span class="text-[13px] font-semibold text-[#777] uppercase">Despesa</span>
         <strong class="text-xl font-bold text-[#e74c3c]">
-          {{ dashboard.resumo.despesas | number: '1.2-2' }}
+          {{ formatarMoeda(dashboard.resumo.despesas) }}
         </strong>
         <small class="text-[#777]">Mês atual</small>
       </div>
@@ -45,7 +45,7 @@
         <div class="mb-7 flex items-start justify-between gap-3">
           <h2 class="text-xl font-semibold text-(--turquesa)">Receitas x Despesas</h2>
           <span>
-            {{ dashboard.mes }}
+            {{ formatarMes(dashboard.mes) }}
           </span>
         </div>
 
@@ -53,7 +53,7 @@
           <div class="flex flex-col gap-2">
             <div class="flex justify-between gap-3 text-[14px]">
               <span>Receitas</span>
-              <strong> {{ dashboard.resumo.receitas | number: '1.2-2' }} </strong>
+              <strong> {{ formatarMoeda(dashboard.resumo.receitas) }} </strong>
             </div>
 
             <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
@@ -72,7 +72,7 @@
           <div class="flex flex-col gap-2">
             <div class="flex justify-between gap-3 text-[14px]">
               <span>Despesas </span>
-              <strong> {{ dashboard.resumo.despesas | number: '1.2-2' }} </strong>
+              <strong> {{ formatarMoeda(dashboard.resumo.despesas) }} </strong>
             </div>
 
             <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
@@ -102,7 +102,7 @@
               <div class="flex flex-col gap-2">
                 <div class="flex justify-between gap-3 text-[14px]">
                   <span>{{ despesa.categoria }}</span>
-                  <strong>{{ despesa.valor | number: '1.2-2' }}</strong>
+                  <strong>{{ formatarMoeda(despesa.valor) }}</strong>
                 </div>
 
                 <div class="h-3.5 w-full overflow-hidden rounded-full bg-[#edf1f4]">
@@ -118,6 +118,13 @@
                 </div>
               </div>
             }
+          </div>
+        } @else {
+          <div
+            class="flex min-h-55 flex-col items-center justify-center gap-3 text-center text-(--turquesa)"
+          >
+            <i class="fa-solid fa-chart-pie text-2xl"></i>
+            <span class="text-[#888]">Nenhuma despesa registrada neste mês.</span>
           </div>
         }
       </div>
